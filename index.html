@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Алкаш Вася</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* водка */
+        .vodka {
+            width: 40px;
+            margin: 5px;
+        }
+
+        .vodka-zone {
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<script>
+function launchRocket() {
+    const vasya = document.getElementById("vasya");
+
+    // создаём ракету
+    const rocket = document.createElement("img");
+    rocket.src = "rakita.png";
+    rocket.className = "rocket";
+
+    vasya.appendChild(rocket);
+
+    // удар
+    setTimeout(() => {
+        vasya.classList.add("hit");
+        rocket.remove();
+    }, 900);
+
+    // убрать тряску
+    setTimeout(() => {
+        vasya.classList.remove("hit");
+    }, 1300);
+}
+</script>
+
+<div id="party" class="party hidden">
+    <img src="party1.png" class="party-img">
+    <img src="party2.png" class="party-img">
+</div>
+
+
+
+<body>
+
+    <div class="card">
+        <h1>Алкаш Вася 🍺</h1>
+        <p class="subtitle">Философ подъезда</p>
+
+        <div class="vasya-wrap" id="vasya">
+    <img 
+        src="vasya.png"
+        alt="Алкаш Вася"
+        class="photo"
+    >
+</div>
+
+
+        <p class="desc">
+            Вася — легенда района.<br>
+            Пьет пиво, лежит на диване<br>
+            и знает жизнь.
+        </p>
+
+        <button onclick="pourVodka()">Наліть бідалагі</button>
+<button onclick="launchRocket()">ракіта!!!</button>
+        <!-- тут будет появляться водка -->
+        <div class="vodka-zone" id="vodkaZone"></div>
+    </div>
+
+    <script>
+let vodkaCount = 0;
+
+function pourVodka() {
+    const zone = document.getElementById("vodkaZone");
+
+    const bottle = document.createElement("img");
+    bottle.src = "vodka.png";
+    bottle.className = "vodka";
+
+    bottle.style.top = vodkaCount * 22 + "px";
+
+    zone.appendChild(bottle);
+
+    // ⚠️ ключовий момент — запускаємо анімацію
+    requestAnimationFrame(() => {
+        bottle.classList.add("fly");
+    });
+
+    vodkaCount++;
+
+    if (vodkaCount === 5) {
+    document.getElementById("party").classList.remove("hidden");
+}
+
+}
+</script>
+
+
+
+</body>
+</html>

@@ -1,0 +1,98 @@
+body {
+    background: #0f172a;
+    color: white;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    margin-top: 100px;
+}
+
+button {
+    padding: 12px 20px;
+    font-size: 16px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+.vasya-wrap {
+    position: relative;   /* ВАЖЛИВО */
+    display: inline-block;
+}
+
+#vodkaZone {
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+
+
+.rocket {
+    position: absolute;
+    left: -120px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 80px;
+    animation: fly 1s linear forwards;
+}
+
+@keyframes fly {
+    to {
+        left: 50%;
+    }
+}
+
+.hit {
+    animation: shake 0.4s;
+}
+
+@keyframes shake {
+    0% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    50% { transform: translateX(5px); }
+    75% { transform: translateX(-5px); }
+    100% { transform: translateX(0); }
+}
+
+.vodka {
+    position: absolute;
+    width: 40px;
+    left: -120px;          /* старт зліва */
+    top: 0;
+}
+
+.vodka.fly {
+    animation: flyToVasya 0.8s ease-out forwards;
+}
+
+@keyframes flyToVasya {
+    to {
+        left: calc(100%  + 500px); /* майже впритул до Васі */
+    }
+}
+
+
+.party {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    display: flex;
+    gap: 30px;
+    justify-content: center;
+    align-items: center;
+    z-index: 999;
+}
+
+.party-img {
+    width: 180px;
+    animation: pop 0.5s ease-out;
+}
+
+.hidden {
+    display: none;
+}
+
+@keyframes pop {
+    from { transform: scale(0); }
+    to   { transform: scale(1); }
+}
